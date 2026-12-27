@@ -1,0 +1,4 @@
+interface:
+  display_name: "知乎检索与阅读"
+  short_description: "读取知乎回答和专栏正文，逐页核对一级评论和楼中楼，保留来源与缺失范围"
+  default_prompt: "用 $zhihu-search 读取我给的知乎原链。文章按 ID 核对所属专栏，回答核对所属问题。需要评论时逐页获取一级评论和楼中楼，分开说明正文与评论是否取得。"

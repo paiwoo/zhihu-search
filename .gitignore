@@ -1,0 +1,23 @@
+# Only reviewed source files are included. Keep profiles, exports and test output local.
+/*
+!/.gitignore
+!/SKILL.md
+!/LICENSE.zhihu-scraper
+!/agents/
+!/references/
+!/scripts/
+/agents/*
+/references/*
+/scripts/*
+!/agents/openai.yaml
+!/references/reading.md
+!/scripts/columns.py
+!/scripts/documents.py
+!/scripts/local_result.py
+!/scripts/public_reader.py
+!/scripts/reader.py
+!/scripts/results.py
+!/scripts/test_reader.py
+!/scripts/test_zhihu.py
+!/scripts/threads.py
+!/scripts/zhihu.py
