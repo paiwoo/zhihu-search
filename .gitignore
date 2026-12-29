@@ -1,6 +1,13 @@
 # Only reviewed source files are included. Keep profiles, exports and test output local.
 /*
 !/.gitignore
+!/README.md
+!/LICENSE
+!/examples/
+/examples/*
+!/examples/complete.json
+!/examples/partial.json
+!/examples/result.json
 !/SKILL.md
 !/LICENSE.zhihu-scraper
 !/agents/

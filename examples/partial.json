@@ -1,0 +1,40 @@
+{
+  "url": "https://zhuanlan.zhihu.com/p/123",
+  "body": {
+    "id": 123,
+    "type": "article",
+    "title": "离线示例 · 城市散步",
+    "author": {
+      "name": "示例作者"
+    },
+    "content": "<p>周末从旧桥走到书店，沿河一共两公里。</p>"
+  },
+  "root_pages": [
+    {
+      "data": [
+        {
+          "id": "1",
+          "child_comment_count": 1,
+          "content": "<p>推婴儿车方便吗？</p>"
+        }
+      ],
+      "paging": {
+        "is_end": false,
+        "next": "/api/v4/comment_v5/articles/123/root_comment?offset=1&limit=1"
+      }
+    },
+    {
+      "data": [
+        {
+          "id": "2",
+          "child_comment_count": 0,
+          "content": "<p>河边有长椅。</p>"
+        }
+      ],
+      "paging": {
+        "is_end": true
+      }
+    }
+  ],
+  "reply_pages": {}
+}

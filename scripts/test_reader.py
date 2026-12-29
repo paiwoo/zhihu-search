@@ -89,6 +89,15 @@ class EntryTests(unittest.TestCase):
         with self.assertRaises(Problem):
             spec("read", ARTICLE, "--column", ARTICLE)
 
+    def test_quick_start_shows_the_answer_under_the_right_parent_without_a_backend(self):
+        sample = Path(__file__).resolve().parents[1] / "examples" / "result.json"
+        with patch.object(zhihu.subprocess, "run", side_effect=AssertionError("offline only")):
+            out = zhihu.run(["view", str(sample), "--part", "comments"], None)
+        self.assertEqual((out["mode"], out["total"]), ("imported", 3))
+        self.assertEqual([row["level"] for row in out["items"]], [1, 2, 1])
+        self.assertEqual(out["items"][1]["root_id"], out["items"][0]["id"])
+        self.assertIn("北边有坡道", out["items"][1]["markdown"])
+
     def test_discovery_is_local(self):
         with patch.object(zhihu.subprocess, "run") as run:
             out = zhihu.run(["read", ANSWER + "?utm_source=123", "--comments"], None)
@@ -583,6 +592,25 @@ class ContentTests(unittest.TestCase):
 
     def imported(self, data, *args):
         return reader.execute(spec(*args, "--stdin"), stream(data))
+
+    def test_readme_examples_distinguish_missing_replies_from_no_replies(self):
+        examples = Path(__file__).resolve().parents[1] / "examples"
+        for name, complete in (("complete", True), ("partial", False)):
+            with self.subTest(example=name):
+                args = spec("read", ARTICLE, "--comments", "--input", str(examples / (name + ".json")))
+                result = reader.execute(args, None)
+                rows = result["comments"]
+                self.assertEqual(result["mode"], "imported")
+                self.assertEqual(result["status"], "ok" if complete else "partial")
+                self.assertEqual((rows["pages"], rows["root_count"]), (2, 2))
+                self.assertTrue(rows["roots_complete"])
+                self.assertEqual(rows["complete"], complete)
+                self.assertEqual(rows["reply_count"], int(complete))
+                if complete:
+                    self.assertIn("坡道", rows["items"][0]["replies"]["items"][0]["markdown"])
+                else:
+                    self.assertEqual(rows["incomplete_threads"], ["1"])
+                    self.assertEqual(rows["stop"]["code"], "missing_page")
 
     def test_body_not_cut_off_like_a_snippet(self):
         result = self.imported(article(), "read", ARTICLE)
